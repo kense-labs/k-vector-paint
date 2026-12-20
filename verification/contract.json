@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 矢量绘制指令流录制器，记录 Draw/PushClip/PopClip 操作并维护裁剪栈平衡，拒绝裁剪栈下溢与容量溢出。",
+  "domain": "指令码(0..3)、裁剪栈深度与缓冲容量共 24 组录制验证。",
+  "mutant": [
+    "    if cmd == 2 && list.clip_depth <= 0 {",
+    "    if cmd == 2 && list.clip_depth < 0 {"
+  ]
+}
