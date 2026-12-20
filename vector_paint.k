@@ -1,7 +1,7 @@
 namespace vector_paint;
 
 import std;
-import .internal.core;
+import .internal.vector_paint_core;
 
 struct DisplayList {
     count:      i64 = 0,
@@ -26,7 +26,7 @@ fn paint_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn record_draw(list: DisplayList&, cmd: i64) -> PaintResult {
-    if !core::valid_cmd(cmd) {
+    if !vector_paint_core::valid_cmd(cmd) {
         return PaintResult { ok: false, rc: 1, .. };
     }
     if list.count >= list.capacity {

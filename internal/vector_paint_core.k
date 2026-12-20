@@ -1,4 +1,4 @@
-namespace core;
+namespace vector_paint_core;
 
 import std;
 
