@@ -17,7 +17,7 @@ struct PaintResult {
     clip_depth: i64  = 0,
 }
 
-fn paint_diagnostic(rc: i64) -> const u8[:] {
+inline fn paint_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_draw_opcode"; }
     if rc == 2 { return "display_list_full"; }
@@ -25,7 +25,7 @@ fn paint_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn record_draw(list: DisplayList&, cmd: i64) -> PaintResult {
+inline fn record_draw(list: DisplayList&, cmd: i64) -> PaintResult {
     if !vector_paint_core::valid_cmd(cmd) {
         return PaintResult { ok: false, rc: 1, .. };
     }
